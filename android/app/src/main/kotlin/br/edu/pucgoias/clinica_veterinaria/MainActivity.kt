@@ -1,4 +1,4 @@
-package com.example.loja_instrumentos
+package br.edu.pucgoias.clinica_veterinaria
 
 import io.flutter.embedding.android.FlutterActivity
 

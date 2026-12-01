@@ -1,5 +1,5 @@
-name: loja_instrumentos
-description: Aplicativo Flutter para cadastrar e gerenciar instrumentos musicais.
+name: clinica_veterinaria
+description: Prova P4, versão 08 - consultas veterinárias com API REST.
 publish_to: none
 version: 1.0.0+1
 
@@ -8,6 +8,11 @@ environment:
 
 dependencies:
   flutter:
+    sdk: flutter
+  http: ^1.6.0
+
+dev_dependencies:
+  flutter_test:
     sdk: flutter
 
 flutter:
