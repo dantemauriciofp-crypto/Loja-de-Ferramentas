@@ -1,27 +1,58 @@
-# Loja de instrumentos
+# Clínica Veterinária
 
-Aplicativo Flutter da P3 de Tecnologia de Construção de Software I, versão 03.
+**Tecnologia de Construção de Software I (CMP2304)** · **P4, Prova Individual 08** · PUC Goiás
 
-## Executar no Android Studio no Windows
+Aplicativo Flutter que lista, cadastra, edita e exclui consultas pela API REST fornecida para a avaliação. Cada consulta tem Tutor, Pet e Valor. O formulário valida os três campos e aceita valor decimal com vírgula ou ponto. A edição preserva o ID retornado pela API e a exclusão pede confirmação.
 
-1. Instale o Flutter SDK estável. O projeto usa a configuração Android gerada pelo **Flutter 3.50.1**. Se extrair o SDK em `C:\src\flutter`, adicione `C:\src\flutter\bin` à variável `Path` do usuário. Reabra o Android Studio e o terminal após a alteração. [Instalação oficial do Flutter](https://docs.flutter.dev/install/manual)
-2. Em **File → Settings → Plugins → Marketplace**, instale **Flutter**, confirme a instalação do plugin **Dart** e reinicie o Android Studio. [Configuração do Android Studio](https://docs.flutter.dev/tools/android-studio)
-3. Em **SDK Manager**, instale **Android SDK Platform 36**. Na aba **SDK Tools**, instale **Android SDK Build-Tools**, **Android SDK Platform-Tools**, **Android SDK Command-line Tools (latest)** e **Android Emulator**. [Configuração do SDK Android](https://docs.flutter.dev/platform-integration/android/setup)
-4. Em **File → Open**, selecione a pasta `loja_instrumentos`, que contém `pubspec.yaml`. Se o Android Studio pedir **Flutter SDK path**, indique a pasta do Flutter SDK, como `C:\src\flutter`.
-5. Abra o terminal do projeto, confira o SDK e baixe as dependências com os comandos abaixo. Se as licenças do Android ainda estiverem pendentes, revise-as com `flutter doctor --android-licenses`.
+## Executar no Android Studio
+
+1. Instale o Flutter SDK e configure o Android Studio com o plugin Flutter, o SDK Android e um emulador. A estrutura do projeto foi gerada com o Flutter 3.50.1. [Configuração oficial do ambiente Android](https://docs.flutter.dev/platform-integration/android/setup)
+2. Em **File → Open**, abra a pasta do projeto que contém `pubspec.yaml`.
+3. Execute a API fornecida pelo professor na porta `3000`. No navegador do computador, `http://localhost:3000/consultas` deve mostrar uma lista JSON.
+4. Em **Tools → Device Manager**, inicie um emulador. No terminal aberto na pasta do projeto, execute os comandos abaixo.
 
    ```powershell
-   flutter doctor
    flutter pub get
+   flutter run
    ```
 
-6. Em **Tools → Device Manager**, inicie um emulador Android. Se ainda precisar criar um, clique em **+ → Create Virtual Device**, escolha um modelo e instale a imagem do sistema. Na barra superior, selecione o dispositivo Android e clique em **Run ▶**. O ponto de entrada é `lib/main.dart`.
+   No Android Studio, o botão **Run** executa o mesmo ponto de entrada em `lib/main.dart`.
 
-## Testar o aplicativo
+## Endereço da API
 
-1. Abra **Novo instrumento** e cadastre **Violão**, **Yamaha** e **C40**.
-2. Selecione o item na lista, altere o modelo para **C70** e salve. A lista deve mostrar um único registro atualizado.
-3. Abra um novo cadastro e tente salvar com campos vazios ou preenchidos só com espaços. O formulário deve indicar os campos obrigatórios.
-4. Volte à lista e toque na lixeira do instrumento para excluí-lo.
+| Ambiente | URL de consultas |
+| --- | --- |
+| Emulador Android | `http://10.0.2.2:3000/consultas` |
+| Simulador iOS no Mac com a API em execução | `http://localhost:3000/consultas` |
 
-Os dados ficam em uma lista em memória durante a execução. A tela principal usa `StatefulWidget` e `setState` para atualizar a listagem. O formulário é compartilhado entre cadastro e edição.
+Em um dispositivo físico, use o IP do computador onde a API está rodando. Conecte o computador e o dispositivo à mesma rede e execute `flutter run` com a URL completa. No iOS, autorize o acesso à rede local quando solicitado.
+
+```powershell
+flutter run --dart-define=CONSULTAS_API_URL=http://192.168.1.10:3000/consultas
+```
+
+Troque `192.168.1.10` pelo IP do computador. No emulador Android, `10.0.2.2` aponta para o computador que hospeda o emulador. [Rede do emulador Android](https://developer.android.com/studio/run/emulator-networking-address?hl=pt-br)
+
+## Contrato REST
+
+| Método | Rota | Operação |
+| --- | --- | --- |
+| `GET` | `/consultas` | Listar consultas |
+| `POST` | `/consultas` | Cadastrar uma consulta |
+| `PUT` | `/consultas/:id` | Editar a consulta selecionada |
+| `DELETE` | `/consultas/:id` | Excluir a consulta selecionada |
+
+O `POST` e o `PUT` enviam os dados no formato abaixo. O ID vem da API.
+
+```json
+{"tutor":"Ana","pet":"Mel","valor":12.5}
+```
+
+## Conferir o fluxo
+
+1. Em **Nova consulta**, preencha Tutor, Pet e Valor. Salve e confira a consulta na lista.
+2. Selecione a consulta, altere o valor e salve. Confira a atualização do mesmo registro.
+3. Tente salvar com um campo vazio, com apenas espaços ou com um valor inválido. O formulário deve indicar a correção.
+4. Toque na lixeira. Teste **Cancelar** e depois confirme a exclusão.
+
+`flutter test` verifica o fluxo com respostas simuladas da API. [Guia de requisições HTTP em Flutter](https://docs.flutter.dev/cookbook/networking)

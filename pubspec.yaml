@@ -1,14 +1,20 @@
-name: loja_instrumentos
-description: Aplicativo Flutter para cadastrar e gerenciar instrumentos musicais.
-publish_to: none
+name: clinica_veterinaria_p4
+description: Aplicativo de consultas veterinárias da Prova P4 08.
+publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: '>=3.4.0 <4.0.0'
+  sdk: ^3.8.0
 
 dependencies:
   flutter:
     sdk: flutter
+  http: ^1.6.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
 
 flutter:
   uses-material-design: true
